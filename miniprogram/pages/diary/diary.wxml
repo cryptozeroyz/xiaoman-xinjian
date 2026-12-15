@@ -1,0 +1,78 @@
+<view class="container">
+
+  <!-- 今日打卡 -->
+  <view class="section">
+    <view class="section-title">{{todayEntry && !editing ? '今天的心情' : '今天感觉怎么样？'}}</view>
+
+    <!-- 已打卡：展示 -->
+    <block wx:if="{{todayEntry && !editing}}">
+      <view class="today-card">
+        <view class="today-mood">{{todayEntry.mood}}</view>
+        <view class="today-content" wx:if="{{todayEntry.content}}">{{todayEntry.content}}</view>
+        <view class="today-reply">{{reply}}</view>
+        <view class="today-edit text-dim" bindtap="startEdit">补充修改</view>
+      </view>
+    </block>
+
+    <!-- 未打卡 / 编辑中：表单 -->
+    <block wx:else>
+      <mood-picker max="{{1}}" value="{{mood ? [mood] : []}}" bindchange="onMoodChange" />
+      <textarea
+        class="diary-textarea"
+        placeholder="想写就写几句，不想写只选个心情也可以"
+        placeholder-class="ph"
+        maxlength="1000"
+        auto-height
+        value="{{content}}"
+        bindinput="onContentInput"
+      />
+
+      <!-- 日记存储同意（合规：单独勾选，不默认选中） -->
+      <view class="consent" wx:if="{{!consented}}" bindtap="toggleAgree">
+        <view class="consent-box {{agreeChecked ? 'consent-box-on' : ''}}">{{agreeChecked ? '✓' : ''}}</view>
+        <view class="consent-text">我已了解：日记保存在我的云空间，仅自己可见，仅用于提供记录功能，不会用于其他任何用途。</view>
+      </view>
+
+      <button class="btn-primary save-btn" loading="{{saving}}" disabled="{{saving}}" bindtap="save">
+        {{saving ? '正在安放…' : '安放今天'}}
+      </button>
+    </block>
+  </view>
+
+  <!-- 联动提示：反复提到的人或事，温和提议写信（可关闭） -->
+  <view class="link-hint" wx:if="{{showLinkHint}}">
+    <view class="link-hint-text">最近常提到「{{linkHintWord}}」。要不要给相关的谁写点什么？</view>
+    <view class="link-hint-actions">
+      <view class="link-hint-go" bindtap="goWriteLetter">写一封</view>
+      <view class="link-hint-close text-dim" bindtap="dismissLinkHint">不了</view>
+    </view>
+  </view>
+
+  <!-- 趋势 -->
+  <view class="section" wx:if="{{points.length > 0}}">
+    <view class="section-title">最近 7 天</view>
+    <view class="chart-card">
+      <mood-chart points="{{points}}" />
+    </view>
+    <view class="keywords" wx:if="{{keywords.length > 0}}">
+      <text class="keywords-label text-dim">最近常提到：</text>
+      <text class="keyword" wx:for="{{keywords}}" wx:key="word">{{item.word}}</text>
+    </view>
+  </view>
+
+  <!-- 历史 -->
+  <view class="section" wx:if="{{history.length > 0}}">
+    <view class="section-title">这些日子</view>
+    <view class="history-item" wx:for="{{history}}" wx:key="entryId">
+      <view class="history-top">
+        <view class="history-mood">{{item.mood}}</view>
+        <view class="history-time text-dim">{{item.timeStr}}</view>
+      </view>
+      <view class="history-content" wx:if="{{item.content}}">{{item.content}}</view>
+      <view class="history-reply text-dim">{{item.reply}}</view>
+    </view>
+  </view>
+
+  <view class="flex-fill"></view>
+  <compliance-footer />
+</view>

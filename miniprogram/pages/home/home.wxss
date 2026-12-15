@@ -1,0 +1,33 @@
+.hero { padding: 80rpx 0 60rpx; }
+
+.welcome { font-size: 26rpx; color: var(--green); margin-bottom: 24rpx; }
+
+.title { font-size: 56rpx; letter-spacing: 6rpx; color: var(--ink); }
+
+.tagline {
+  margin-top: 24rpx;
+  font-size: 30rpx;
+  color: var(--ink-2);
+  line-height: 1.8;
+}
+
+.entry { margin-top: 40rpx; }
+
+.entry-label { font-size: 32rpx; margin-bottom: 28rpx; color: var(--ink); }
+
+.entry-sub { margin-top: 20rpx; text-align: center; }
+
+.more { margin-top: 72rpx; display: flex; flex-direction: column; gap: 24rpx; }
+
+.more-item {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 32rpx 36rpx;
+  border: 1rpx solid var(--line);
+}
+
+.more-title { font-size: 30rpx; color: var(--ink); margin-bottom: 8rpx; }
+
+.more-desc { font-size: 24rpx; }
+
+.flex-fill { flex: 1; }

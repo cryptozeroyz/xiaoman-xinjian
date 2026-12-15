@@ -1,0 +1,15 @@
+/* 设计变量：暖米色 / 淡雾蓝 / 柔和灰绿，是全部页面的唯一配色来源 */
+page {
+  --bg: #FAF6EF;        /* 暖米底 */
+  --bg-card: #FFFFFF;
+  --blue: #DCE6EA;      /* 淡雾蓝 */
+  --green: #6B7F76;     /* 灰绿（主色） */
+  --green-soft: #8FA392;
+  --ink: #4A453E;       /* 正文墨色 */
+  --ink-2: #6E675E;     /* 次级文字 */
+  --ink-3: #9A938A;     /* 弱化文字 */
+  --line: #E7DFD3;      /* 分隔线 */
+  --sand: #C9A87C;      /* 点缀暖沙色 */
+  --font-body: "Songti SC", "STSong", "SimSun", serif; /* 衬线体优先 */
+  --radius: 24rpx;
+}

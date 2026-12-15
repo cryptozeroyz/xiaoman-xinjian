@@ -1,0 +1,7 @@
+{
+  "_comment": "服务端商品表（价格的唯一权威来源）。productId 在 MP 后台「虚拟支付 → 道具管理」创建道具后填入；价格（分）必须与 MP 后台道具价格完全一致，否则下单会被平台拒绝。前端展示表在 miniprogram/config/pay.ts，两边 id 一一对应。",
+  "letter1":    { "name": "单封信（1 积分）",   "productId": "", "price": 990,  "kind": "credits", "credits": 1 },
+  "pack3":      { "name": "积分小包（3 积分）",  "productId": "", "price": 1990, "kind": "credits", "credits": 3 },
+  "pack12":     { "name": "积分大包（12 积分）", "productId": "", "price": 4990, "kind": "credits", "credits": 12 },
+  "plus_month": { "name": "Plus 会员（31 天）",  "productId": "", "price": 990,  "kind": "plus", "plusDays": 31, "bonusCredits": 3 }
+}

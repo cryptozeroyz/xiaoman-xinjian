@@ -1,0 +1,2 @@
+<!-- type="2d"：内部缓冲 690×320（JS 里设置），CSS 同比例显示 -->
+<canvas type="2d" id="moodChart" class="mood-chart"></canvas>

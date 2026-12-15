@@ -1,0 +1,27 @@
+<view class="container">
+  <view class="page-title">你的数据，你做主</view>
+  <view class="page-sub text-dim">日记和信件只有你自己可见，这里可以随时带走或清除</view>
+
+  <!-- 导出 -->
+  <view class="card">
+    <view class="card-title">导出我的数据</view>
+    <view class="card-desc text-dim">包含卡片、信件、日记、周信的全部内容，整理成可读的文本。</view>
+    <button class="btn-primary" loading="{{exporting}}" disabled="{{exporting}}" bindtap="onExport">
+      {{exporting ? '正在整理…' : '生成导出内容'}}
+    </button>
+
+    <block wx:if="{{exportText}}">
+      <textarea class="export-box" value="{{exportText}}" readonly maxlength="-1" />
+      <button class="btn-ghost copy-btn" bindtap="copyExport">复制全部内容</button>
+    </block>
+  </view>
+
+  <!-- 删除 -->
+  <view class="card">
+    <view class="card-title">删除全部数据</view>
+    <view class="card-desc text-dim">删除后不可恢复。不需要任何理由，随时可以。</view>
+    <button class="btn-ghost delete-btn" loading="{{deleting}}" disabled="{{deleting}}" bindtap="onDelete">
+      {{deleting ? '正在删除…' : '删除我的全部数据'}}
+    </button>
+  </view>
+</view>

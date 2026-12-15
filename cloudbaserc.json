@@ -1,0 +1,41 @@
+{
+  "$schema": "https://static.cloudbase.net/cli/cloudbaserc.schema.json",
+  "envId": "YOUR_CLOUD_ENV_ID",
+  "functionRoot": "cloudfunctions",
+  "functions": [
+    { "name": "login", "timeout": 10 },
+    { "name": "security", "timeout": 10 },
+    { "name": "card", "timeout": 20 },
+    { "name": "user", "timeout": 10 },
+    { "name": "letter", "timeout": 20 },
+    { "name": "credits", "timeout": 10 },
+    { "name": "diary", "timeout": 20 },
+    {
+      "name": "weekly",
+      "timeout": 60,
+      "triggers": [
+        { "name": "weeklySunday", "type": "timer", "config": "0 7 20 * * 0 *" }
+      ]
+    },
+    { "name": "data", "timeout": 20 },
+    { "name": "track", "timeout": 10 },
+    { "name": "stats", "timeout": 20 },
+    { "name": "qrcode", "timeout": 20 },
+    {
+      "name": "pay",
+      "timeout": 20,
+      "envVariables": {
+        "VP_OFFER_ID": "",
+        "VP_APPKEY": "",
+        "WX_APPSECRET": ""
+      }
+    },
+    {
+      "name": "payNotify",
+      "timeout": 20,
+      "envVariables": {
+        "VP_PUSH_TOKEN": "YOUR_VP_PUSH_TOKEN"
+      }
+    }
+  ]
+}

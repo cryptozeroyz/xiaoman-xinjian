@@ -1,0 +1,46 @@
+/* 全局样式：引入设计变量 + 基础重置 */
+@import "styles/tokens.wxss";
+
+page {
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 30rpx;
+  line-height: 1.7;
+  font-family: var(--font-body);
+}
+
+/* 通用容器：大量留白是产品气质的一部分 */
+.container {
+  padding: 48rpx 40rpx 80rpx;
+  box-sizing: border-box;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 主按钮：低饱和、圆角、无警示色 */
+.btn-primary {
+  background: var(--green);
+  color: #fff;
+  border-radius: 999rpx;
+  font-size: 32rpx;
+  padding: 24rpx 0;
+  text-align: center;
+  border: none;
+}
+
+.btn-primary::after { border: none; }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink-2);
+  border: 1rpx solid var(--line);
+  border-radius: 999rpx;
+  font-size: 30rpx;
+  padding: 22rpx 0;
+  text-align: center;
+}
+
+.btn-ghost::after { border: none; }
+
+.text-dim { color: var(--ink-3); font-size: 26rpx; }

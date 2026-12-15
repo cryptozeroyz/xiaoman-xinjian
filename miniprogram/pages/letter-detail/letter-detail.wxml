@@ -1,0 +1,48 @@
+<view class="container">
+
+  <!-- 版本切换 -->
+  <view class="version-tabs">
+    <view
+      wx:for="{{versions}}"
+      wx:key="index"
+      class="version-tab {{chosenIndex === index ? 'version-tab-on' : ''}}"
+      data-index="{{index}}"
+      bindtap="switchVersion"
+    >版本 {{index + 1}}</view>
+    <view class="regen text-dim" bindtap="regenerate" wx:if="{{regenCount < regenLimit}}">换写法（剩 {{regenLimit - regenCount}} 次）</view>
+  </view>
+
+  <!-- 阅读模式 -->
+  <block wx:if="{{!editing}}">
+    <view class="paper">
+      <view class="paper-meta text-dim">{{sceneLabel}} · {{dateStr}}</view>
+      <view class="paper-content">{{displayText}}</view>
+    </view>
+    <view class="edit-entry text-dim" bindtap="startEdit">想改几个字？点这里编辑</view>
+  </block>
+
+  <!-- 编辑模式 -->
+  <block wx:else>
+    <textarea
+      class="editor"
+      value="{{editText}}"
+      maxlength="2000"
+      auto-height
+      bindinput="onEditInput"
+    />
+    <view class="editor-actions">
+      <view class="text-dim" bindtap="cancelEdit">放弃修改</view>
+      <button class="btn-primary editor-save" loading="{{saving}}" disabled="{{saving}}" bindtap="saveEdit">保存</button>
+    </view>
+  </block>
+
+  <!-- 操作区 -->
+  <view class="actions">
+    <button class="btn-primary" bindtap="exportPaper">导出信纸图片</button>
+    <button class="btn-ghost" open-type="share">送给 TA（信封分享）</button>
+  </view>
+
+  <!-- 隐藏的信纸导出画布 -->
+  <letter-paper id="letterPaper" font-family="{{fontFamily}}" qr-url="{{qrUrl}}" />
+
+</view>

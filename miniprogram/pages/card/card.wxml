@@ -1,0 +1,61 @@
+<view class="container">
+
+  <!-- 第一步：选心情 + 自由输入 -->
+  <block wx:if="{{step === 'pick'}}">
+    <view class="step-title">此刻的你，更接近哪种心情？</view>
+    <mood-picker bindchange="onMoodChange" />
+
+    <view class="free-input">
+      <textarea
+        class="textarea"
+        placeholder="也可以写一句此刻想说的话（选填）"
+        placeholder-class="ph"
+        maxlength="200"
+        value="{{freeText}}"
+        bindinput="onTextInput"
+      />
+    </view>
+
+    <button class="btn-primary generate-btn" loading="{{generating}}" disabled="{{generating}}" bindtap="generate">
+      {{generating ? '正在为你写…' : '生成我的卡片'}}
+    </button>
+    <view class="text-dim remain">今天还剩 {{remaining}} 张</view>
+  </block>
+
+  <!-- 第二步：看卡片、换模板、保存分享 -->
+  <!-- 必须用 wx:if 而不是 hidden：旧版 canvas 是原生组件，
+       hidden 时仍浮在页面上方拦截所有触摸（曾导致选心情无法点击） -->
+  <view class="canvas-wrap" wx:if="{{step === 'result'}}">
+    <card-canvas
+      id="cardCanvas"
+      text="{{content}}"
+      template-id="{{templateId}}"
+      watermark="{{watermark}}"
+      font-family="{{fontFamily}}"
+      qr-url="{{qrUrl}}"
+    />
+  </view>
+
+  <block wx:if="{{step === 'result'}}">
+    <scroll-view scroll-x class="tpl-bar" enhanced show-scrollbar="{{false}}">
+      <view
+        wx:for="{{templates}}"
+        wx:key="id"
+        class="tpl-item {{templateId === item.id ? 'tpl-on' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="switchTemplate"
+      >
+        <view class="tpl-dot" style="background: {{item.bg}}; border-color: {{item.accent}};"></view>
+        <view class="tpl-name">{{item.name}}</view>
+      </view>
+    </scroll-view>
+
+    <view class="actions">
+      <button class="btn-primary" bindtap="saveImage">保存图片</button>
+      <button class="btn-ghost" open-type="share">分享给朋友</button>
+    </view>
+    <view class="again text-dim" bindtap="again">再来一张</view>
+    <view class="diary-link text-dim" bindtap="goDiaryWithMood">要不要把今天的心情记进日记？</view>
+  </block>
+
+</view>

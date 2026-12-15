@@ -1,0 +1,24 @@
+<view class="container care">
+  <view class="title">{{copy.title}}</view>
+  <view class="body">{{copy.body}}</view>
+
+  <view class="hotline-card" data-number="{{hotlines.psych.number}}" bindtap="call">
+    <view class="hotline-label">{{copy.hotlineLabel}}</view>
+    <view class="hotline-number">{{hotlines.psych.number}}</view>
+    <view class="hotline-action text-dim">点击拨打</view>
+  </view>
+
+  <view class="hotline-card" data-number="{{hotlines.emergency.number}}" bindtap="call">
+    <view class="hotline-label">{{copy.emergencyLabel}}</view>
+    <view class="hotline-number">{{hotlines.emergency.number}}</view>
+    <view class="hotline-action text-dim">点击拨打</view>
+  </view>
+
+  <view class="friend">
+    <view class="friend-title">{{copy.friendTitle}}</view>
+    <view class="friend-hint text-dim">{{copy.friendHint}}</view>
+    <button class="btn-ghost" bindtap="copyFriendWords">复制这句话，发给你想到的人</button>
+  </view>
+
+  <view class="back" bindtap="goBack">{{copy.backText}}</view>
+</view>

@@ -1,0 +1,85 @@
+<view class="container">
+
+  <!-- 第一步：选场景 -->
+  <block wx:if="{{step === 'scene'}}">
+    <view class="page-title">这封信，想写给谁？</view>
+    <view class="page-sub text-dim">选一个最接近的场景，我们慢慢写</view>
+    <view class="scene-grid">
+      <view
+        wx:for="{{scenes}}"
+        wx:key="id"
+        class="scene-card"
+        data-id="{{item.id}}"
+        bindtap="pickScene"
+      >
+        <view class="scene-label">{{item.label}}</view>
+        <view class="scene-desc text-dim">{{item.desc}}</view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 第二步：逐题引导（一次一题） -->
+  <block wx:elif="{{step === 'qa'}}">
+    <view class="progress text-dim">{{qIndex + 1 > scene.questions.length ? scene.questions.length + 1 : qIndex + 1}} / {{scene.questions.length + 1}}</view>
+
+    <!-- 前三题：自由作答 -->
+    <block wx:if="{{qIndex < scene.questions.length}}">
+      <view class="q-title">{{scene.questions[qIndex].title}}</view>
+      <textarea
+        class="q-textarea"
+        placeholder="{{scene.questions[qIndex].placeholder}}"
+        placeholder-class="ph"
+        value="{{currentInput}}"
+        maxlength="300"
+        auto-height
+        bindinput="onAnswerInput"
+        focus="{{true}}"
+      />
+      <view class="q-tip text-dim" wx:if="{{scene.questions[qIndex].key === 'detail'}}">越具体越好，细节会让这封信更像你写的</view>
+    </block>
+
+    <!-- 最后一关：选语气 -->
+    <block wx:else>
+      <view class="q-title">你希望这封信的语气是？</view>
+      <view class="tone-row">
+        <view
+          wx:for="{{scene.tones}}"
+          wx:key="*this"
+          class="tone-chip {{answers.tone === item ? 'tone-on' : ''}}"
+          data-tone="{{item}}"
+          bindtap="pickTone"
+        >{{item}}</view>
+      </view>
+    </block>
+
+    <view class="q-actions">
+      <view class="q-back text-dim" bindtap="prevQuestion">上一步</view>
+      <button
+        class="btn-primary q-next"
+        loading="{{generating}}"
+        disabled="{{generating}}"
+        bindtap="{{qIndex < scene.questions.length ? 'nextQuestion' : 'submit'}}"
+      >{{qIndex < scene.questions.length ? '下一题' : (generating ? '正在为你写…' : '写好这封信')}}</button>
+    </view>
+  </block>
+
+  <!-- 第三步：三版本预览（前两句免费，完整内容 1 积分解锁） -->
+  <block wx:else>
+    <view class="page-title">写好了三个版本</view>
+    <view class="page-sub text-dim">先看看开头，喜欢再解锁</view>
+
+    <view class="version-card" wx:for="{{previews}}" wx:key="index">
+      <view class="version-tag text-dim">版本 {{index + 1}}</view>
+      <view class="version-preview">{{item}}</view>
+      <view class="version-fade">
+        <view class="version-fade-text text-dim">······</view>
+      </view>
+    </view>
+
+    <button class="btn-primary unlock-btn" loading="{{unlocking}}" disabled="{{unlocking}}" bindtap="unlock">
+      1 积分解锁完整三版
+    </button>
+    <view class="unlock-note text-dim">解锁后可编辑、导出信纸、生成送给 TA 的链接</view>
+  </block>
+
+</view>

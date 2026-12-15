@@ -1,0 +1,112 @@
+.center { text-align: center; padding-top: 200rpx; }
+
+/* ---------- 信封 ---------- */
+.envelope-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 140rpx;
+}
+
+.envelope {
+  position: relative;
+  width: 620rpx;
+  height: 420rpx;
+}
+
+/* 信封主体 */
+.env-body {
+  position: absolute;
+  inset: 0;
+  background: #F3E8DC;
+  border-radius: 16rpx;
+  box-shadow: 0 16rpx 48rpx rgba(74, 69, 62, 0.18);
+}
+
+/* 信封里的信纸（拆信时向上滑出） */
+.env-letter {
+  position: absolute;
+  left: 40rpx;
+  right: 40rpx;
+  top: 40rpx;
+  height: 340rpx;
+  background: #FBF8F1;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.8s ease, opacity 0.8s ease;
+  z-index: 1;
+}
+
+.envelope-open .env-letter {
+  transform: translateY(-180rpx);
+  opacity: 0;
+}
+
+.env-letter-text { color: var(--ink-3); font-size: 28rpx; letter-spacing: 6rpx; }
+
+/* 信封盖（拆信时向上翻开） */
+.env-flap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 210rpx;
+  background: #E8D5C0;
+  border-radius: 16rpx 16rpx 0 0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 0.8s ease, opacity 0.6s ease;
+  z-index: 2;
+}
+
+.envelope-open .env-flap {
+  transform: rotateX(160deg);
+  opacity: 0;
+}
+
+.env-to {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 60rpx;
+  text-align: center;
+  font-size: 36rpx;
+  color: var(--ink);
+  letter-spacing: 4rpx;
+  z-index: 3;
+}
+
+.envelope-open .env-to { opacity: 0; transition: opacity 0.4s ease; }
+
+.open-hint { margin-top: 64rpx; padding: 20rpx; font-size: 28rpx; }
+
+/* ---------- 信件 ---------- */
+.paper {
+  background: #FBF8F1;
+  border: 1rpx solid #EFE6D6;
+  border-radius: var(--radius);
+  padding: 48rpx 40rpx;
+  margin-top: 40rpx;
+}
+
+.paper-meta { font-size: 24rpx; margin-bottom: 28rpx; }
+
+.paper-content {
+  font-size: 31rpx;
+  line-height: 2.1;
+  color: var(--ink);
+  white-space: pre-wrap;
+}
+
+.fade-in { animation: fadeIn 0.9s ease; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(24rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.from-brand { text-align: center; margin-top: 40rpx; font-size: 24rpx; }
+
+.home-btn { margin-top: 32rpx; }

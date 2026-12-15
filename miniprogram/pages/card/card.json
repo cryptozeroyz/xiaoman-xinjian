@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "治愈卡片",
+  "usingComponents": {
+    "mood-picker": "/components/mood-picker/index",
+    "card-canvas": "/components/card-canvas/index"
+  }
+}

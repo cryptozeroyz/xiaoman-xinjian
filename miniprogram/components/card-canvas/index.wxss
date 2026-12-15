@@ -1,0 +1,7 @@
+.card-canvas {
+  width: 690rpx;
+  height: 920rpx;
+  border-radius: 24rpx;
+  box-shadow: 0 12rpx 40rpx rgba(74, 69, 62, 0.12);
+  background: #fff;
+}

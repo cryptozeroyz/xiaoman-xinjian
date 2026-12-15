@@ -1,0 +1,5 @@
+.letter-canvas {
+  position: fixed;
+  left: -3000px;
+  top: 0;
+}

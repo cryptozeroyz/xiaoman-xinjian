@@ -1,0 +1,44 @@
+<view class="container">
+  <view class="user-card">
+    <view class="user-name">微信用户</view>
+    <view class="user-plan text-dim">
+      {{isPlus ? 'Plus 会员 · 有效期至 ' + plusExpireStr : '免费版'}} · 积分 {{credits}}
+    </view>
+    <view class="user-usage text-dim">今天已生成 {{usedToday}} 张卡片{{isPlus ? '（不限次数）' : ' / 上限 ' + dailyLimit + ' 张'}}</view>
+  </view>
+
+  <view class="menu">
+    <view class="menu-item" bindtap="goLetters">
+      <text>我的信</text><text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goWeekly">
+      <text>我的周信</text><text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goPricing">
+      <text>积分与权益</text><text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goData">
+      <text>数据管理（导出与删除）</text><text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goAgreement">
+      <text>用户协议与隐私政策</text><text class="menu-arrow">›</text>
+    </view>
+    <button class="menu-item menu-button" open-type="contact">
+      <text>关于与反馈</text><text class="menu-arrow">›</text>
+    </button>
+    <view class="menu-item" wx:if="{{isAdmin}}" bindtap="goStats">
+      <text>运营看板</text><text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 预留：开启 AI 后展示所用模型与备案号（合规要求） -->
+  <view class="model-info text-dim" wx:if="{{modelInfo.enabled}}">
+    内容生成使用 {{modelInfo.provider}} {{modelInfo.modelName}}，备案号 {{modelInfo.recordNumber}}
+  </view>
+
+  <!-- 小程序备案号（备案完成并填写后展示） -->
+  <view class="model-info text-dim" wx:if="{{recordNumber}}">{{recordNumber}}</view>
+
+  <view class="flex-fill"></view>
+  <compliance-footer />
+</view>

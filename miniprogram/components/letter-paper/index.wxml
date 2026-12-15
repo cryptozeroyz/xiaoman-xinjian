@@ -1,0 +1,3 @@
+<!-- type="2d"：导出专用画布，宽度固定 1080，高度由 JS 按内容设置。
+     定位在屏幕外（见 wxss），用户不可见。 -->
+<canvas type="2d" id="letterCanvas" class="letter-canvas" style="width:1080px;height:1440px;" disable-scroll></canvas>

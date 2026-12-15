@@ -1,0 +1,82 @@
+.page-title { font-size: 40rpx; margin: 24rpx 0 12rpx; }
+
+.page-sub { margin-bottom: 48rpx; }
+
+/* 场景选择 */
+.scene-grid { display: flex; flex-direction: column; gap: 24rpx; }
+
+.scene-card {
+  background: var(--bg-card);
+  border: 1rpx solid var(--line);
+  border-radius: var(--radius);
+  padding: 32rpx 36rpx;
+}
+
+.scene-label { font-size: 32rpx; margin-bottom: 6rpx; }
+
+.scene-desc { font-size: 24rpx; }
+
+/* 逐题引导 */
+.progress { text-align: right; margin-bottom: 32rpx; }
+
+.q-title { font-size: 38rpx; line-height: 1.5; margin-bottom: 36rpx; }
+
+.q-textarea {
+  width: 100%;
+  min-height: 180rpx;
+  background: var(--bg-card);
+  border: 1rpx solid var(--line);
+  border-radius: var(--radius);
+  padding: 28rpx;
+  font-size: 30rpx;
+  box-sizing: border-box;
+}
+
+.ph { color: var(--ink-3); }
+
+.q-tip { margin-top: 20rpx; font-size: 24rpx; }
+
+.tone-row { display: flex; gap: 20rpx; flex-wrap: wrap; }
+
+.tone-chip {
+  padding: 14rpx 40rpx;
+  border-radius: 999rpx;
+  border: 1rpx solid var(--line);
+  background: var(--bg-card);
+  color: var(--ink-2);
+  font-size: 28rpx;
+}
+
+.tone-on { background: var(--green); border-color: var(--green); color: #fff; }
+
+.q-actions { display: flex; align-items: center; margin-top: 64rpx; gap: 32rpx; }
+
+.q-back { padding: 20rpx; }
+
+.q-next { flex: 1; margin: 0; }
+
+/* 版本预览 */
+.version-card {
+  background: var(--bg-card);
+  border: 1rpx solid var(--line);
+  border-radius: var(--radius);
+  padding: 36rpx;
+  margin-bottom: 28rpx;
+}
+
+.version-tag { font-size: 24rpx; margin-bottom: 16rpx; }
+
+.version-preview { font-size: 30rpx; line-height: 2; color: var(--ink); }
+
+.version-fade {
+  margin-top: 8rpx;
+  padding: 24rpx 0 8rpx;
+  background: linear-gradient(180deg, rgba(255,255,255,0.2), var(--bg-card));
+  text-align: center;
+}
+
+.version-fade-text { letter-spacing: 8rpx; }
+
+.unlock-btn { margin-top: 40rpx; }
+
+.unlock-note { text-align: center; margin-top: 20rpx; font-size: 24rpx; }

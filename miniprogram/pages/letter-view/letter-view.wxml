@@ -1,0 +1,36 @@
+<view class="container">
+
+  <!-- 加载中 -->
+  <view class="center text-dim" wx:if="{{state === 'loading'}}">正在取信…</view>
+
+  <!-- 信封（未拆） -->
+  <view class="envelope-stage" wx:if="{{state === 'sealed'}}">
+    <view class="envelope {{opening ? 'envelope-open' : ''}}">
+      <view class="env-body"></view>
+      <view class="env-letter">
+        <view class="env-letter-text">写给你的</view>
+      </view>
+      <view class="env-flap"></view>
+      <view class="env-to">{{name}} 收</view>
+    </view>
+    <view class="open-hint text-dim" wx:if="{{!opening}}" bindtap="openEnvelope">轻点拆开</view>
+    <view class="open-hint text-dim" wx:else>正在拆开…</view>
+  </view>
+
+  <!-- 信件全文（已拆） -->
+  <block wx:if="{{state === 'opened'}}">
+    <view class="paper fade-in">
+      <view class="paper-meta text-dim">{{sceneLabel}} · {{dateStr}}</view>
+      <view class="paper-content">{{content}}</view>
+    </view>
+    <view class="from-brand text-dim">这封信来自「小满信笺」</view>
+    <button class="btn-ghost home-btn" bindtap="goHome">我也想写一封</button>
+  </block>
+
+  <!-- 信不存在 -->
+  <view class="center" wx:if="{{state === 'error'}}">
+    <view>这封信不存在，或已经被收回。</view>
+    <button class="btn-ghost home-btn" bindtap="goHome">回到首页</button>
+  </view>
+
+</view>

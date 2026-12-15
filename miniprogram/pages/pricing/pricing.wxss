@@ -1,0 +1,72 @@
+.page-title { font-size: 44rpx; margin-bottom: 12rpx; }
+
+.page-sub { margin-bottom: 48rpx; }
+
+.status-card {
+  background: var(--bg-card);
+  border: 1rpx solid var(--green-soft);
+  border-radius: var(--radius);
+  padding: 40rpx 36rpx;
+  margin-bottom: 28rpx;
+  text-align: center;
+}
+
+.status-label { font-size: 26rpx; }
+
+.status-credits {
+  font-size: 72rpx;
+  color: var(--green);
+  margin: 12rpx 0 32rpx;
+}
+
+.status-note { margin-top: 20rpx; font-size: 24rpx; }
+
+.plan-card {
+  background: var(--bg-card);
+  border: 1rpx solid var(--line);
+  border-radius: var(--radius);
+  padding: 40rpx 36rpx;
+  margin-bottom: 28rpx;
+}
+
+.plan-name { font-size: 32rpx; margin-bottom: 16rpx; }
+
+.plan-sub { margin-bottom: 16rpx; }
+
+.plan-feature {
+  font-size: 27rpx;
+  color: var(--ink-2);
+  line-height: 2;
+}
+
+.note { text-align: center; margin-top: 24rpx; font-size: 22rpx; line-height: 1.8; }
+
+.section-title {
+  font-size: 30rpx;
+  color: var(--ink-2);
+  margin: 40rpx 0 20rpx;
+}
+
+.buy-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-card);
+  border: 1rpx solid var(--line);
+  border-radius: var(--radius);
+  padding: 32rpx 36rpx;
+  margin-bottom: 20rpx;
+}
+
+.buy-plus { border-color: var(--green-soft); }
+
+.buy-name { font-size: 30rpx; }
+
+.buy-desc { font-size: 24rpx; margin-top: 8rpx; }
+
+.buy-price {
+  font-size: 34rpx;
+  color: var(--green);
+  margin-left: 24rpx;
+  flex-shrink: 0;
+}

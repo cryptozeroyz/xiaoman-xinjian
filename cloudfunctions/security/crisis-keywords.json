@@ -1,0 +1,6 @@
+{
+  "_comment": "危机关键词表占位。使用前请与 miniprogram/data/crisis-keywords.ts 同步配置完整规则。",
+  "crisis": [
+    "请配置危机关键词"
+  ]
+}

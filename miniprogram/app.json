@@ -1,0 +1,39 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/diary/diary",
+    "pages/card/card",
+    "pages/care/care",
+    "pages/pricing/pricing",
+    "pages/profile/profile",
+    "pages/letter/letter",
+    "pages/letter-detail/letter-detail",
+    "pages/letters/letters",
+    "pages/letter-view/letter-view",
+    "pages/weekly/weekly",
+    "pages/data/data",
+    "pages/stats/stats",
+    "pages/agreement/agreement"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FAF6EF",
+    "navigationBarTitleText": "小满信笺",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FAF6EF",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#9A938A",
+    "selectedColor": "#6B7F76",
+    "backgroundColor": "#FAF6EF",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/home/home", "text": "首页" },
+      { "pagePath": "pages/diary/diary", "text": "日记" },
+      { "pagePath": "pages/profile/profile", "text": "我的" }
+    ]
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

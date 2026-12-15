@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "小满信笺",
+  "usingComponents": {
+    "compliance-footer": "/components/compliance-footer/index"
+  }
+}

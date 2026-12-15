@@ -1,0 +1,3 @@
+<!-- type="2d"：内部缓冲 1080×1440（JS 里设置），CSS 缩放到 690×920 rpx 显示。
+     旧版 canvas（canvas-id）缓冲尺寸跟随 CSS，画不下全分辨率内容，勿回退。 -->
+<canvas type="2d" id="cardCanvas" class="card-canvas"></canvas>

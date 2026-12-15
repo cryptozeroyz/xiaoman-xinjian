@@ -1,0 +1,49 @@
+.user-card {
+  background: var(--bg-card);
+  border: 1rpx solid var(--line);
+  border-radius: var(--radius);
+  padding: 48rpx 36rpx;
+  margin-bottom: 32rpx;
+}
+
+.user-name { font-size: 36rpx; margin-bottom: 12rpx; }
+
+.user-plan { margin-bottom: 8rpx; }
+
+.menu {
+  background: var(--bg-card);
+  border: 1rpx solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32rpx 36rpx;
+  font-size: 30rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.menu-item:last-child { border-bottom: none; }
+
+button.menu-button {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  line-height: 1.4;
+  font-weight: 400;
+}
+
+button.menu-button::after { border: 0; }
+
+.menu-arrow { color: var(--ink-3); }
+
+.model-info { margin-top: 32rpx; text-align: center; font-size: 22rpx; }
+
+.flex-fill { flex: 1; }

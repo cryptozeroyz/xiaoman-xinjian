@@ -1,0 +1,58 @@
+.version-tabs {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  flex-wrap: wrap;
+  margin: 16rpx 0 32rpx;
+}
+
+.version-tab {
+  padding: 10rpx 28rpx;
+  border-radius: 999rpx;
+  border: 1rpx solid var(--line);
+  font-size: 26rpx;
+  color: var(--ink-2);
+  background: var(--bg-card);
+}
+
+.version-tab-on { background: var(--green); border-color: var(--green); color: #fff; }
+
+.regen { font-size: 24rpx; padding: 10rpx; }
+
+/* 信纸阅读区 */
+.paper {
+  background: #FBF8F1;
+  border: 1rpx solid #EFE6D6;
+  border-radius: var(--radius);
+  padding: 48rpx 40rpx;
+}
+
+.paper-meta { font-size: 24rpx; margin-bottom: 28rpx; }
+
+.paper-content {
+  font-size: 31rpx;
+  line-height: 2.1;
+  color: var(--ink);
+  white-space: pre-wrap;
+}
+
+.edit-entry { text-align: center; margin-top: 28rpx; padding: 16rpx; font-size: 26rpx; }
+
+/* 编辑 */
+.editor {
+  width: 100%;
+  min-height: 600rpx;
+  background: #FBF8F1;
+  border: 1rpx solid var(--line);
+  border-radius: var(--radius);
+  padding: 36rpx;
+  font-size: 31rpx;
+  line-height: 2;
+  box-sizing: border-box;
+}
+
+.editor-actions { display: flex; align-items: center; gap: 32rpx; margin-top: 32rpx; }
+
+.editor-save { flex: 1; margin: 0; }
+
+.actions { margin-top: 48rpx; display: flex; flex-direction: column; gap: 24rpx; }

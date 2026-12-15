@@ -1,0 +1,66 @@
+.denied { text-align: center; padding-top: 200rpx; line-height: 2; }
+
+.denied-hint { font-size: 24rpx; }
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32rpx;
+}
+
+.page-title { font-size: 40rpx; }
+
+.day-switch { display: flex; gap: 16rpx; }
+
+.day-chip {
+  padding: 8rpx 28rpx;
+  border-radius: 999rpx;
+  border: 1rpx solid var(--line);
+  font-size: 26rpx;
+  color: var(--ink-2);
+  background: var(--bg-card);
+}
+
+.day-on { background: var(--green); border-color: var(--green); color: #fff; }
+
+.overview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24rpx;
+  margin-bottom: 40rpx;
+}
+
+.ov-item {
+  flex: 1 1 40%;
+  background: var(--bg-card);
+  border: 1rpx solid var(--line);
+  border-radius: var(--radius);
+  padding: 28rpx;
+  text-align: center;
+}
+
+.ov-num { font-size: 44rpx; color: var(--green); margin-bottom: 8rpx; }
+
+.ov-label { font-size: 22rpx; }
+
+.table {
+  background: var(--bg-card);
+  border: 1rpx solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.tr {
+  display: flex;
+  justify-content: space-between;
+  padding: 24rpx 32rpx;
+  border-bottom: 1rpx solid var(--line);
+  font-size: 27rpx;
+}
+
+.tr:last-child { border-bottom: none; }
+
+.tr-head { color: var(--ink-3); font-size: 24rpx; }
+
+.td-num { color: var(--ink-2); }

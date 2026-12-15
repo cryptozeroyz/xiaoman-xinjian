@@ -1,0 +1,10 @@
+<view class="mood-picker">
+  <view
+    wx:for="{{chips}}"
+    wx:key="name"
+    class="chip {{item.on ? 'chip-on' : ''}}"
+    data-mood="{{item.name}}"
+    bindtap="onTap"
+  >{{item.name}}</view>
+</view>
+<view class="hint">选 1-2 个最接近此刻的词</view>

@@ -1,0 +1,14 @@
+<view class="container">
+  <view class="tabs">
+    <view class="tab {{tab === 'agreement' ? 'tab-on' : ''}}" data-tab="agreement" bindtap="switchTab">用户协议</view>
+    <view class="tab {{tab === 'privacy' ? 'tab-on' : ''}}" data-tab="privacy" bindtap="switchTab">隐私政策</view>
+  </view>
+
+  <view class="doc">
+    <view
+      wx:for="{{tab === 'agreement' ? agreement : privacy}}"
+      wx:key="index"
+      class="para {{item.length <= 12 ? 'para-head' : ''}}"
+    >{{item}}</view>
+  </view>
+</view>

@@ -1,0 +1,45 @@
+.care { padding-top: 80rpx; }
+
+.title { font-size: 42rpx; color: var(--ink); margin-bottom: 32rpx; }
+
+.body {
+  font-size: 30rpx;
+  line-height: 2;
+  color: var(--ink-2);
+  white-space: pre-line;
+  margin-bottom: 56rpx;
+}
+
+.hotline-card {
+  background: var(--bg-card);
+  border: 1rpx solid var(--line);
+  border-radius: var(--radius);
+  padding: 36rpx;
+  margin-bottom: 24rpx;
+  text-align: center;
+}
+
+.hotline-label { font-size: 26rpx; color: var(--ink-2); }
+
+.hotline-number {
+  font-size: 52rpx;
+  color: var(--green);
+  letter-spacing: 4rpx;
+  margin: 12rpx 0;
+}
+
+.hotline-action { font-size: 24rpx; }
+
+.friend { margin-top: 48rpx; text-align: center; }
+
+.friend-title { font-size: 30rpx; color: var(--ink); margin-bottom: 12rpx; }
+
+.friend-hint { margin-bottom: 28rpx; font-size: 26rpx; }
+
+.back {
+  margin-top: 72rpx;
+  text-align: center;
+  font-size: 26rpx;
+  color: var(--ink-3);
+  padding: 20rpx 0;
+}

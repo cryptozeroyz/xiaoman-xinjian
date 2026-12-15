@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "一封信",
+  "usingComponents": {
+    "letter-paper": "/components/letter-paper/index"
+  }
+}

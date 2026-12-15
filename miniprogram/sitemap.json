@@ -1,0 +1,1 @@
+{ "desc": "小满信笺页面索引", "rules": [{ "action": "allow", "page": "*" }] }

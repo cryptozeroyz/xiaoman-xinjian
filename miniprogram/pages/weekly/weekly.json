@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "我的周信",
+  "usingComponents": {
+    "card-canvas": "/components/card-canvas/index"
+  }
+}

@@ -1,0 +1,13 @@
+node_modules/
+miniprogram_npm/
+dist/
+build/
+*.log
+.env
+.env.*
+!.env.example
+project.private.config.json
+开发进度.md
+preview-qrcode.png
+preview-info.json
+upload-info.json

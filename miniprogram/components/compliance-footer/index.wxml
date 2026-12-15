@@ -1,0 +1,3 @@
+<view class="compliance-footer ext-class">
+  <text>{{disclaimer}}</text>
+</view>

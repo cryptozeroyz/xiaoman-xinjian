@@ -1,0 +1,46 @@
+<view class="container">
+  <view class="page-title">这里不卖焦虑</view>
+  <view class="page-sub text-dim">安静记录，慢慢表达，核心记录功能免费使用</view>
+
+  <!-- 当前状态 -->
+  <view class="status-card">
+    <view class="status-label text-dim">我的积分</view>
+    <view class="status-credits">{{credits}}</view>
+    <view class="status-note text-dim">1 积分可解锁一封完整信件，积分永不过期</view>
+  </view>
+
+  <!-- 购买区（虚拟支付） -->
+  <block wx:if="{{payEnabled}}">
+    <view class="section-title">购买积分</view>
+    <view
+      wx:for="{{products}}"
+      wx:key="id"
+      class="buy-card {{item.kind === 'plus' ? 'buy-plus' : ''}}"
+      data-id="{{item.id}}"
+      bindtap="buy"
+    >
+      <view class="buy-info">
+        <view class="buy-name">{{item.name}}</view>
+        <view class="buy-desc text-dim">{{item.desc}}</view>
+      </view>
+      <view class="buy-price">{{item.priceLabel}}</view>
+    </view>
+    <view class="note text-dim">{{payNotice}}</view>
+  </block>
+
+  <!-- 免费路径：仅在广告入口开放时展示 -->
+  <block wx:if="{{adEntryEnabled}}">
+    <view class="section-title">免费获得</view>
+    <view class="plan-card">
+      <button class="btn-primary" bindtap="earnCredit">看视频得 1 积分</button>
+      <view class="status-note text-dim">每天最多 {{dailyAdLimit}} 次</view>
+    </view>
+  </block>
+
+  <view class="plan-card">
+    <view class="section-title">免费版包含</view>
+    <view class="plan-feature" wx:for="{{pricing.free.benefits}}" wx:key="*this">· {{item}}</view>
+  </view>
+
+  <view class="note text-dim">新用户注册送 1 积分见面礼；每天首次打开小程序，自动再送 10 积分。</view>
+</view>

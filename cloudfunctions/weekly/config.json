@@ -1,0 +1,9 @@
+{
+  "triggers": [
+    {
+      "name": "weeklySunday",
+      "type": "timer",
+      "config": "0 7 20 * * 0 *"
+    }
+  ]
+}

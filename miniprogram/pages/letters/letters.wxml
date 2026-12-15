@@ -1,0 +1,23 @@
+<view class="container">
+
+  <view class="empty text-dim" wx:if="{{!loading && letters.length === 0}}">
+    <view class="empty-text">还没有写过信</view>
+    <button class="btn-primary empty-btn" bindtap="goWrite">写第一封</button>
+  </view>
+
+  <view
+    wx:for="{{letters}}"
+    wx:key="letterId"
+    class="letter-item"
+    data-item="{{item}}"
+    bindtap="open"
+  >
+    <view class="letter-top">
+      <view class="letter-scene">{{item.sceneLabel}} · 给{{item.name}}</view>
+      <view class="letter-time text-dim">{{item.timeStr}}</view>
+    </view>
+    <view class="letter-preview text-dim">{{item.preview}}</view>
+    <view class="letter-lock" wx:if="{{!item.is_unlocked}}">未解锁 · 点我继续</view>
+  </view>
+
+</view>

@@ -1,0 +1,27 @@
+<view class="container">
+  <view class="hero">
+    <view class="welcome" wx:if="{{welcomeBack}}">{{welcomeBack}}</view>
+    <view class="title">小满信笺</view>
+    <view class="tagline">{{tagline}}</view>
+  </view>
+
+  <view class="entry">
+    <view class="entry-label">今天心情如何？</view>
+    <button class="btn-primary" bindtap="goCard">选个心情，做一张卡片</button>
+    <view class="entry-sub text-dim">不用登录，不用想好措辞</view>
+  </view>
+
+  <view class="more">
+    <view class="more-item" bindtap="goDiary">
+      <view class="more-title">心事日记</view>
+      <view class="more-desc text-dim">每天一分钟，安放情绪</view>
+    </view>
+    <view class="more-item" bindtap="goLetter">
+      <view class="more-title">写给 TA 的信</view>
+      <view class="more-desc text-dim">说不出口的话，帮你慢慢写</view>
+    </view>
+  </view>
+
+  <view class="flex-fill"></view>
+  <compliance-footer />
+</view>

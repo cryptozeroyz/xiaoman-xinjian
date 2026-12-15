@@ -1,0 +1,48 @@
+<view class="container">
+
+  <view class="denied text-dim" wx:if="{{denied}}">
+    <view>暂无权限查看。</view>
+    <view class="denied-hint">运营者请在 stats 云函数的 ADMIN_OPENIDS 中填入自己的 openid。</view>
+  </view>
+
+  <block wx:elif="{{!loading}}">
+    <view class="header">
+      <view class="page-title">最近 {{days}} 天</view>
+      <view class="day-switch">
+        <view class="day-chip {{days === 7 ? 'day-on' : ''}}" data-days="{{7}}" bindtap="switchDays">7 天</view>
+        <view class="day-chip {{days === 30 ? 'day-on' : ''}}" data-days="{{30}}" bindtap="switchDays">30 天</view>
+      </view>
+    </view>
+
+    <view class="overview">
+      <view class="ov-item">
+        <view class="ov-num">{{usersTotal}}</view>
+        <view class="ov-label text-dim">累计用户</view>
+      </view>
+      <view class="ov-item">
+        <view class="ov-num">{{crisisTotal}}</view>
+        <view class="ov-label text-dim">危机触发</view>
+      </view>
+      <view class="ov-item">
+        <view class="ov-num">{{tokens}}</view>
+        <view class="ov-label text-dim">AI tokens（未启用）</view>
+      </view>
+      <view class="ov-item">
+        <view class="ov-num">¥{{cost}}</view>
+        <view class="ov-label text-dim">AI 成本</view>
+      </view>
+    </view>
+
+    <view class="table">
+      <view class="tr tr-head">
+        <view class="td">漏斗事件</view>
+        <view class="td td-num">次数</view>
+      </view>
+      <view class="tr" wx:for="{{rows}}" wx:key="event">
+        <view class="td">{{item.label}}</view>
+        <view class="td td-num">{{item.count}}</view>
+      </view>
+    </view>
+  </block>
+
+</view>

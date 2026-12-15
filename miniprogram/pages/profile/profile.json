@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "我的",
+  "usingComponents": {
+    "compliance-footer": "/components/compliance-footer/index"
+  }
+}

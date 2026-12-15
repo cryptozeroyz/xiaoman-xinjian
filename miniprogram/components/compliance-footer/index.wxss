@@ -1,0 +1,7 @@
+.compliance-footer {
+  padding: 40rpx 0 16rpx;
+  text-align: center;
+  color: var(--ink-3);
+  font-size: 22rpx;
+  line-height: 1.6;
+}

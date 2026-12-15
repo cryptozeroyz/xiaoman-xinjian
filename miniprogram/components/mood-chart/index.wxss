@@ -1,0 +1,4 @@
+.mood-chart {
+  width: 690rpx;
+  height: 320rpx;
+}

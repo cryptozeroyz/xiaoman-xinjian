@@ -1,0 +1,55 @@
+<view class="container">
+
+  <!-- 列表：一排待拆的信封 -->
+  <block wx:if="{{view === 'list'}}">
+    <view class="page-title">每周一封信</view>
+    <view class="page-sub text-dim">每周日晚，写给这一周的你</view>
+
+    <view class="empty text-dim" wx:if="{{!loading && letters.length === 0}}">
+      <view>还没有周信</view>
+      <view class="empty-hint">这周记几天心情，周日晚上就会收到第一封</view>
+    </view>
+
+    <view
+      wx:for="{{letters}}"
+      wx:key="letterId"
+      class="env-item"
+      data-id="{{item.letterId}}"
+      bindtap="open"
+    >
+      <view class="env-icon">✉</view>
+      <view class="env-info">
+        <view class="env-range">{{item.range}}</view>
+        <view class="env-preview text-dim">{{item.preview}}</view>
+      </view>
+      <view class="env-dot" wx:if="{{!item.read}}"></view>
+    </view>
+  </block>
+
+  <!-- 阅读：拆开的信 -->
+  <block wx:else>
+    <view class="read-range text-dim">{{weekRange}} 这一周</view>
+    <view class="paper fade-in">
+      <view class="paper-content">{{current.content}}</view>
+    </view>
+
+    <!-- 本周治愈卡片（可保存分享） -->
+    <block wx:if="{{cardText}}">
+      <view class="card-title">本周的小卡片</view>
+      <view class="canvas-wrap">
+        <card-canvas
+          id="weeklyCard"
+          text="{{cardText}}"
+          template-id="{{3}}"
+          watermark="{{true}}"
+          font-family="{{fontFamily}}"
+          qr-url="{{qrUrl}}"
+        />
+      </view>
+      <button class="btn-ghost save-card" bindtap="saveCard">保存这张卡片</button>
+    </block>
+
+    <view class="back text-dim" bindtap="backToList">返回列表</view>
+  </block>
+
+</view>
